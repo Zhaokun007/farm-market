@@ -3,6 +3,7 @@
 > 面向农户、买家和管理员的三端农产品线上展销平台。  
 > A three-role agricultural products marketplace built with Spring Boot and Vue 3.
 
+[![CI](https://github.com/Zhaokun007/farm-market/actions/workflows/ci.yml/badge.svg)](https://github.com/Zhaokun007/farm-market/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Java](https://img.shields.io/badge/Java-8-orange.svg)](https://www.java.com/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.7.18-brightgreen.svg)](https://spring.io/projects/spring-boot)
@@ -228,6 +229,7 @@ npm run dev
 - [第三方依赖与素材声明](THIRD_PARTY_NOTICES.md)
 - [安全策略](SECURITY.md)
 - [贡献指南](CONTRIBUTING.md)
+- [贡献者行为准则](CODE_OF_CONDUCT.md)
 
 ## 构建与测试
 

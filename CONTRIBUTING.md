@@ -2,9 +2,11 @@
 
 Thanks for your interest in 助农集市. This is a learning/demonstration project, but issues and pull requests are welcome.
 
+参与本项目即表示你同意遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
+
 ## Before you start
 
-- Read [README.md](README.md), [docs/architecture.md](docs/architecture.md) and [SECURITY.md](SECURITY.md).
+- Read [README.md](README.md), [docs/architecture.md](docs/architecture.md), [SECURITY.md](SECURITY.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 - For a bug, open an issue with reproduction steps, expected/actual behaviour and environment versions.
 - For a security problem, follow [SECURITY.md](SECURITY.md) and do not open a public issue.
 

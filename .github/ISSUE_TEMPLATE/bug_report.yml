@@ -1,0 +1,60 @@
+name: Bug report
+description: 报告一个可复现的问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交前请先搜索已有 Issue。
+        如果是安全漏洞或隐私问题，请勿公开提交，改用 Security → Report a vulnerability。
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 实际发生了什么？你期望的结果是什么？
+      placeholder: 请尽量描述清楚现象和影响。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 请给出最小复现路径。
+      placeholder: |
+        1. 使用账号 ...
+        2. 打开页面 / 调用接口 ...
+        3. 看到 ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 影响范围
+      options:
+        - 后端 API
+        - 买家前台
+        - 农户工作台
+        - 管理后台
+        - 数据库 / SQL
+        - AI 导购
+        - 文档 / 构建
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 操作系统、JDK、Node、MySQL、浏览器版本
+      placeholder: "Windows 11, JDK 1.8.0_202, Node 18.20.8, MySQL 8.0, Edge 158"
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / 截图
+      description: 后端日志、浏览器 Console 或截图；请先去掉密钥和个人信息。
+      render: shell
+    validations:
+      required: false

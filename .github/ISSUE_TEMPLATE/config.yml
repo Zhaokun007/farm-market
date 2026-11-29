@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞 / Security
+    url: https://github.com/Zhaokun007/farm-market/security/advisories/new
+    about: 请私下报告安全漏洞，不要公开提交 Issue。
+  - name: 项目文档 / Documentation
+    url: https://github.com/Zhaokun007/farm-market#readme
+    about: 先阅读 README、部署文档和安全策略。
