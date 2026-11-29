@@ -1,0 +1,14 @@
+// Element Plus 按需组件样式 + 主色变量覆盖。
+//
+// 组件样式由 unplugin-vue-components 在 importStyle: 'css' 模式下按需引入；
+// 本文件只保留主题变量，不再编译完整 theme-chalk/src/index.scss。
+// 用 :root:root 提高优先级，保证在组件 CSS 之后加载也能覆盖默认蓝色。
+:root:root {
+  --el-color-primary: #10b981;
+  --el-color-primary-light-3: #34d399;
+  --el-color-primary-light-5: #6ee7b7;
+  --el-color-primary-light-7: #a7f3d0;
+  --el-color-primary-light-8: #d1fae5;
+  --el-color-primary-light-9: #ecfdf5;
+  --el-color-primary-dark-2: #059669;
+}

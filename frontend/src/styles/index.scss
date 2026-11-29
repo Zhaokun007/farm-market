@@ -1,0 +1,87 @@
+// 项目全局样式：在 Element Plus 主题之后引入，负责页面基础排版与品牌色变量。
+:root {
+  --farm-primary: #10b981;
+  --farm-primary-dark: #059669;
+  --farm-primary-light: #34d399;
+  --farm-text: #1f2937;
+  --farm-text-secondary: #6b7280;
+  --farm-bg: #f5f7f6;
+  --farm-border: #e5e7eb;
+  --farm-card-shadow: 0 8px 24px rgb(15 118 110 / 8%);
+  --farm-header-height: 64px;
+  // 字体族：全部使用系统已安装字体，不打包 Web 字体，避免字体授权风险并减小产物体积
+  --farm-font-base: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  --farm-font-mono: Consolas, 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--farm-font-base);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--farm-text);
+  background-color: var(--farm-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.page {
+  padding: 24px 0 48px;
+}
+
+.page-title {
+  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.page-desc {
+  margin-bottom: 20px;
+  color: var(--farm-text-secondary);
+}
+
+// 路由切换动画（App.vue 之外的布局层可选用）
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.18s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+@media (width <= 768px) {
+  .app-container {
+    padding: 0 14px;
+  }
+}

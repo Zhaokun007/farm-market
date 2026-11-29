@@ -1,0 +1,44 @@
+# Java / Maven
+backend/target/
+*.class
+*.jar
+*.war
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Logs and local environment
+*.log
+.env
+.env.*
+!.env.example
+
+# Local secrets: never commit the real database password or AI key
+application-local.yml
+backend/config/application-local.yml
+backend/config/application-local.yml.local
+
+# Local uploads
+upload/
+backend/upload/
+frontend/upload/
+
+# Agent worktrees / local tools
+.agents/
+项目1-acl-recovery/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Office temporary files
+~$*
+.dsh-office-*/

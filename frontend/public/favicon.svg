@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="乡野集市">
+  <rect width="64" height="64" rx="14" fill="#285430"/>
+  <circle cx="15" cy="15" r="4" fill="#E5D9B6"/>
+  <path d="M16 31h32l-4 18H20z" fill="#F7F3E8"/>
+  <path d="M23 31c0-8 4-13 9-13s9 5 9 13" fill="none" stroke="#F7F3E8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M42 12c5-5 12-4 12-4s1 7-4 11c-4 3-8 1-8-2-1-2 0-5 0-5z" fill="#A4BE7B"/>
+</svg>

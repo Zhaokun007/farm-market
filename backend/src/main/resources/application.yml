@@ -1,0 +1,90 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: farm
+  # 同时引入 webflux 只是为了使用 WebClient，应用本身仍以 Servlet(MVC) 方式启动
+  main:
+    web-application-type: servlet
+  # 本机 MySQL 密码不写入版本库，支持从 backend 或项目根目录启动：
+  # 1) 环境变量 DB_PASSWORD，或
+  # 2) 本地 application-local.yml（已被 .gitignore 忽略，不打包进 jar）
+  config:
+    import:
+      - optional:file:./config/application-local.yml
+      - optional:file:./backend/config/application-local.yml
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: "jdbc:mysql://localhost:3306/farm_market?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true"
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    hikari:
+      pool-name: FarmMarketHikariPool
+      minimum-idle: 2
+      maximum-pool-size: 10
+      connection-timeout: 10000
+      validation-timeout: 3000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      connection-test-query: SELECT 1
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+    # 时间统一输出字符串，不输出时间戳数组；LocalDateTime 的格式由 JacksonConfig 统一
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    # 开发期在控制台打印 SQL；上线前改为 Slf4jImpl 或注释掉
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: isDelete
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+file:
+  upload-path: ${UPLOAD_PATH:D:/farm/upload/}
+
+# JWT 配置：密钥优先取环境变量 JWT_SECRET，未设置时用开发默认值（生产必须覆盖）
+farm:
+  jwt:
+    secret: ${JWT_SECRET:farm-market-secret-2026}
+    expire-days: 7
+
+# AI 智能导购：兼容 OpenAI 接口的大模型配置（以 DeepSeek 为例）。
+# base-url 支持两种写法：
+#   1) 完整接口地址，例如 https://api.deepseek.com/v1/chat/completions
+#   2) 根地址，例如 https://api.deepseek.com 或 https://api.deepseek.com/v1（代码会自动补 /chat/completions）
+# api-key 不要写进版本库：推荐用环境变量 AI_API_KEY，或写到被 .gitignore 忽略的
+# backend/config/application-local.yml 的 ai.api-key 下；临时写进本文件的话，提交前必须删除。
+ai:
+  api-key: ${AI_API_KEY:}
+  base-url: ${AI_BASE_URL:https://api.deepseek.com/v1/chat/completions}
+  model: ${AI_MODEL:deepseek-chat}
+  # 按客户端 IP 的轻量限流；生产多实例建议改 Redis
+  rate-limit:
+    max-requests-per-minute: ${AI_RATE_LIMIT_PER_MINUTE:8}
+    max-requests-per-day: ${AI_RATE_LIMIT_PER_DAY:100}
+  # 输入/输出基础内容安全过滤
+  content-safety:
+    enabled: ${AI_CONTENT_SAFETY_ENABLED:true}
+
+logging:
+  level:
+    root: info
+    com.example.farm: debug
